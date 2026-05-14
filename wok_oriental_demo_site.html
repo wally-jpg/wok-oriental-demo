@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wok Oriental Belfast | Demo Website Concept</title>
+  <meta name="description" content="Demo website concept for Wok Oriental, a Chinese takeaway in Belfast." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f0b08;
+      color: #fff8ee;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top-note {
+      background: #f3c04d;
+      color: #17100a;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 11, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f3c04d;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      font-size: 0.95rem;
+      color: #f7dfba;
+    }
+
+    .nav-links a:hover {
+      color: #f3c04d;
+    }
+
+    .call-btn {
+      background: #c9281f;
+      color: white;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(201, 40, 31, 0.28);
+      white-space: nowrap;
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+      padding: 5rem 1.2rem;
+      background:
+        linear-gradient(90deg, rgba(15,11,8,0.96), rgba(15,11,8,0.72), rgba(15,11,8,0.42)),
+        url('https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(243, 192, 77, 0.14);
+      color: #f3c04d;
+      border: 1px solid rgba(243, 192, 77, 0.45);
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 5.8rem);
+      line-height: 0.95;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.05em;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #f7dfba;
+      font-size: 1.15rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn, .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.85rem 1.15rem;
+      border-radius: 12px;
+      font-weight: 800;
+    }
+
+    .primary-btn {
+      background: #f3c04d;
+      color: #17100a;
+    }
+
+    .secondary-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff8ee;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .info-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+    }
+
+    .info-card h2 {
+      color: #f3c04d;
+      margin-bottom: 0.8rem;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 0.8rem;
+      color: #f7dfba;
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 5rem 1.2rem;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+      max-width: 420px;
+      color: #d8b98e;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .dish-card {
+      background: #1b120c;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(243, 192, 77, 0.4);
+    }
+
+    .dish-img {
+      height: 170px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .dish-content {
+      padding: 1rem;
+    }
+
+    .dish-content h3 {
+      margin-bottom: 0.35rem;
+      color: #fff8ee;
+    }
+
+    .dish-content p {
+      color: #d8b98e;
+      font-size: 0.95rem;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-img {
+      min-height: 430px;
+      border-radius: 28px;
+      background:
+        linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.2)),
+        url('https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .about-text h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.04em;
+    }
+
+    .about-text p {
+      color: #d8b98e;
+      margin-bottom: 1rem;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .review-card {
+      background: #1b120c;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      padding: 1.2rem;
+      color: #f7dfba;
+    }
+
+    .stars {
+      color: #f3c04d;
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.08em;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .location-card {
+      background: #1b120c;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 24px;
+      padding: 1.4rem;
+    }
+
+    .location-card h3 {
+      color: #f3c04d;
+      margin-bottom: 0.7rem;
+    }
+
+    .location-card p {
+      color: #d8b98e;
+      margin-bottom: 0.7rem;
+    }
+
+    iframe {
+      width: 100%;
+      min-height: 350px;
+      border: 0;
+      border-radius: 24px;
+      filter: grayscale(0.15) contrast(1.05);
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, #c9281f, #7b1510);
+      max-width: none;
+      padding: 5rem 1.2rem;
+    }
+
+    .cta-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .cta h2 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      color: #ffe9d0;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      padding: 2rem 1.2rem;
+      text-align: center;
+      color: #a98b68;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .demo-label {
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      color: #80694f;
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner,
+      .about,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 4rem;
+      }
+
+      .menu-grid,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">Demo website concept — not the official Wok Oriental website</div>
+
+  <header>
+    <nav>
+      <a class="logo" href="#top">Wok Oriental</a>
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Location</a>
+      </div>
+      <a class="call-btn" href="tel:02890313338">Call 028 9031 3338</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="badge">Chinese takeaway in Belfast</span>
+          <h1>Fresh, fast Chinese food near Shaftesbury Square.</h1>
+          <p>
+            A cleaner online home for Wok Oriental, helping customers find the menu,
+            opening hours, location and phone number quickly on mobile.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="tel:02890313338">Call to order</a>
+            <a class="secondary-btn" href="#menu">View popular dishes</a>
+          </div>
+        </div>
+
+        <aside class="info-card">
+          <h2>Quick info</h2>
+          <div class="info-list">
+            <p><strong>Address:</strong><br>29 Shaftesbury Square, Belfast BT2 7DB</p>
+            <p><strong>Phone:</strong><br>028 9031 3338</p>
+            <p><strong>Rating:</strong><br>4.0 stars from 189 Google reviews</p>
+            <p><strong>Typical spend:</strong><br>£1–10 per person</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-heading">
+        <h2>Popular choices</h2>
+        <p>A simple menu preview that helps customers choose quickly before calling.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="dish-content">
+            <h3>Crispy Chilli Chicken Fried Rice</h3>
+            <p>Crispy chicken with rice and chilli flavour. A strong featured dish for the homepage.</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="dish-content">
+            <h3>Sweet & Sour Chicken</h3>
+            <p>A classic takeaway favourite with bold flavour and bright colour.</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="dish-content">
+            <h3>Chicken Curry with Rice</h3>
+            <p>Warm, filling and easy to highlight as a best-selling comfort dish.</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1604908554162-50f1a93c531e?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="dish-content">
+            <h3>Chicken Wings</h3>
+            <p>Great as a side dish or snack option for late-night customers.</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="dish-content">
+            <h3>Char Kway Teow</h3>
+            <p>Noodle-based dish that adds variety beyond the usual rice meals.</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="dish-content">
+            <h3>Chips</h3>
+            <p>A simple side that customers often look for quickly when ordering.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="about-img" aria-label="Chinese takeaway food"></div>
+      <div class="about-text">
+        <h2>A better first impression for hungry customers.</h2>
+        <p>
+          Right now, many customers only see a Google listing and a call button. A dedicated website
+          gives the business a cleaner, more professional online presence.
+        </p>
+        <p>
+          This demo keeps everything simple: menu highlights, contact details, location, opening info,
+          reviews and a large mobile-friendly call button.
+        </p>
+        <a class="primary-btn" href="tel:02890313338">Call Wok Oriental</a>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="section-heading">
+        <h2>What customers say</h2>
+        <p>Short review highlights build trust and make the page feel alive.</p>
+      </div>
+
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Tasty food at a great price, the duck nice and crispy.”</p>
+        </article>
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Great Chinese, friendly service and nice delivery people.”</p>
+        </article>
+        <article class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p>Rated 4.0 stars on Google from 189 reviews.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="section-heading">
+        <h2>Find us</h2>
+        <p>Easy location and contact details for mobile customers.</p>
+      </div>
+
+      <div class="location-grid">
+        <div class="location-card">
+          <h3>Wok Oriental</h3>
+          <p>29 Shaftesbury Square<br>Belfast BT2 7DB</p>
+          <p><strong>Phone:</strong> 028 9031 3338</p>
+          <p><strong>Opening:</strong> Open late. Exact hours can be confirmed before publishing.</p>
+          <a class="primary-btn" href="tel:02890313338">Call now</a>
+        </div>
+
+        <iframe
+          title="Wok Oriental Belfast map"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=29%20Shaftesbury%20Square%2C%20Belfast%20BT2%207DB&output=embed">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-inner">
+        <h2>Order fast. Eat well.</h2>
+        <p>
+          A clean website like this gives customers one simple place to check the menu,
+          phone number and location before ordering.
+        </p>
+        <a class="primary-btn" href="tel:02890313338">Call 028 9031 3338</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Demo concept website created for presentation purposes only.</p>
+    <p class="demo-label">Images are placeholder food photography and should be replaced with real restaurant photos before launch.</p>
+  </footer>
+</body>
+</html>
